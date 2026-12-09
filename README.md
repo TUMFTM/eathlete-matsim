@@ -10,28 +10,56 @@ The figure shows two operating models. **Hub-based operation (SAE Level 4)** com
 
 ## Quick start
 
-### Docker
+### 1. Clone the repository
 
-With Docker installed and running, you can build the JAR and run the example without installing Java locally. Run both commands from the repository root in PowerShell.
+Install Git and make sure you have access to the GitLab repository. The first build needs internet access to download dependencies and, if you use Docker, the build image.
+
+```sh
+git clone https://gitlab.lrz.de/ftm-electric-powertrain/ev-operations/eathlete-matsim.git
+cd eathlete-matsim
+```
+
+The checkout includes the Maven wrapper and the complete example scenario. Run the remaining commands from the repository root.
+
+### 2. Build and run the example
+
+#### Docker
+
+Install and start Docker with Linux containers enabled. Run `docker version` and check that it shows a **Server** section. The image provides Maven and Java 21, so Docker users can skip the local Java setup.
+
+**Windows PowerShell**
 
 ```powershell
 docker run --rm --mount "type=bind,source=$($PWD.Path),target=/app" -w /app maven:3.9.9-eclipse-temurin-21 mvn clean package -DskipTests
 docker run --rm --mount "type=bind,source=$($PWD.Path),target=/app" -w /app maven:3.9.9-eclipse-temurin-21 java -Xmx1g -jar target/eathlete-matsim.jar examples/s-example/config.xml
 ```
 
-### Local Java
+**Linux or macOS**
 
-Install a Java 21 JDK, set `JAVA_HOME` to the JDK directory, and build from the repository root with the Maven wrapper.
+```sh
+docker run --rm --mount "type=bind,source=$(pwd),target=/app" -w /app maven:3.9.9-eclipse-temurin-21 mvn clean package -DskipTests
+docker run --rm --mount "type=bind,source=$(pwd),target=/app" -w /app maven:3.9.9-eclipse-temurin-21 java -Xmx1g -jar target/eathlete-matsim.jar examples/s-example/config.xml
+```
+
+#### Local Java
+
+Install a Java 21 JDK. Replace the sample `JAVA_HOME` path below with your JDK installation directory, and confirm `java -version` reports Java 21 before building.
 
 **Windows PowerShell**
 
 ```powershell
+$env:JAVA_HOME = 'C:\path\to\jdk-21'
+$env:Path = "$env:JAVA_HOME\bin;$env:Path"
+java -version
 .\mvnw.cmd clean package -DskipTests
 ```
 
 **Linux or macOS**
 
 ```sh
+export JAVA_HOME="/path/to/jdk-21"
+export PATH="$JAVA_HOME/bin:$PATH"
+java -version
 ./mvnw clean package -DskipTests
 ```
 
@@ -41,14 +69,14 @@ Run the bundled example from the repository root.
 java -Xmx1g -jar target/eathlete-matsim.jar examples/s-example/config.xml
 ```
 
-### Build artifact and results
+### 3. Check the results
 
 Both workflows write the JAR to `target/eathlete-matsim.jar` and the simulation results to `output/s-example/` on
-your machine. The example simulates three days of mixed-automation freight with 25 autonomous trucks,
-manually driven trucks with 60-second timesteps. The events file is `output/s-example/ITERS/it.0/0.events.xml.gz`.
+your machine. The example simulates three days of mixed-automation freight with 25 autonomous trucks and manually
+driven trucks, using 60-second timesteps. After the run completes, check for `output/s-example/ITERS/it.0/0.events.xml.gz`.
 Rerunning can overwrite outputs. To keep earlier results, change `controller.outputDirectory` before rerunning.
 
-There is a GitLab CI pipeline included, which builds the jar automatically upon pushing modifications in the code.
+You can also download `target/eathlete-matsim.jar` from the GitLab CI build artifacts and use the run command for your chosen workflow.
 
 For modifications, the entry point file is `org.matsim.project.RunEAthlete`.
 
@@ -65,11 +93,13 @@ Use the [bundled config](examples/s-example/config.xml) as a template. Its six i
 | `dvrp_vehicles.xml` | Autonomous fleet, start links, and service times |
 | `charger_network.xml` | Charger locations, power, and plug counts |
 
-For custom scenarios, pass your config path to the executable.
+For custom scenarios, replace `examples/s-example/config.xml` in the run command with your config path. When using Docker, keep the scenario and its input files inside the mounted checkout. For example, with a config at `scenarios/my-scenario/config.xml`:
 
 ```sh
-java -jar target/eathlete-matsim.jar "path/to/scenario/config.xml"
+java -Xmx1g -jar target/eathlete-matsim.jar "scenarios/my-scenario/config.xml"
 ```
+
+The Docker run command takes the same relative config path after `target/eathlete-matsim.jar`.
 
 
 ## MATSim adaptions and assumptions
