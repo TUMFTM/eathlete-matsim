@@ -1,0 +1,8 @@
+build_job:
+  stage: build
+  image: maven:3.9.9-eclipse-temurin-21 # Java 21 required by pom.xml # Use the specific maven version you need
+  script:
+    - mvn clean install -DskipTests package
+  artifacts:
+    paths:
+      - target/*.jar # Saves your build output

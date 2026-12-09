@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE config
+  SYSTEM 'http://www.matsim.org/files/dtd/config_v2.dtd'>
+<!--created on 2026-12-03 09:24:55 for scenario nr. s-example and network nr. n-t01-->
+<config>
+  <module name="network">
+    <param name="inputNetworkFile" value="hub_graph.xml"/>
+  </module>
+  <module name="plans">
+    <param name="inputPlansFile" value="input_plan.xml"/>
+  </module>
+  <module name="vehicles">
+    <param name="vehiclesFile" value="evehicles.xml"/>
+  </module>
+  <module name="dvrp">
+    <param name="initialTravelTimesFile" value="link_travel_times.csv.gz"/>
+    <param name="networkModes" value="taxi"/>
+  </module>
+  <module name="global">
+    <param name="randomSeed" value="42"/>
+    <param name="coordinateSystem" value="EPSG:3395"/>
+    <param name="numberOfThreads" value="1"/>
+  </module>
+  <module name="controller">
+    <param name="outputDirectory" value="output/s-example"/>
+    <param name="overwriteFiles" value="deleteDirectoryIfExists"/>
+    <param name="writeEventsInterval" value="1"/>
+    <param name="writePlansInterval" value="1"/>
+    <param name="eventsFileFormat" value="xml"/>
+    <param name="firstIteration" value="0"/>
+    <param name="lastIteration" value="0"/>
+  </module>
+  <module name="qsim">
+    <param name="simStarttimeInterpretation" value="onlyUseStarttime"/>
+    <param name="insertingWaitingVehiclesBeforeDrivingVehicles" value="true"/>
+    <param name="snapshotStyle" value="queue"/>
+    <param name="flowCapacityFactor" value="100.0"/>
+    <param name="startTime" value="0"/>
+    <param name="endTime" value="259200"/>
+    <param name="timeStepSize" value="60"/>
+  </module>
+  <module name="travelTimeCalculator">
+    <param name="travelTimeBinSize" value="259200"/>
+    <param name="maxTime" value="259200"/>
+  </module>
+  <module name="routing">
+    <param name="accessEgressType" value="accessEgressModeToLink"/>
+    <parameterset type="teleportedModeParameters">
+      <param name="mode" value="walk"/>
+      <param name="teleportedModeSpeed" value="8.333333333333334"/>
+      <param name="beelineDistanceFactor" value="1.3"/>
+    </parameterset>
+  </module>
+  <module name="scoring">
+    <parameterset type="activityParams">
+      <param name="activityType" value="order_issued"/>
+      <param name="typicalDuration" value="0:00:01"/>
+    </parameterset>
+    <parameterset type="activityParams">
+      <param name="activityType" value="order_completed"/>
+      <param name="typicalDuration" value="0:00:01"/>
+    </parameterset>
+    <parameterset type="activityParams">
+      <param name="activityType" value="trailer_drop_off_av"/>
+      <param name="typicalDuration" value="0:00:01"/>
+    </parameterset>
+    <parameterset type="activityParams">
+      <param name="activityType" value="trailer_pick_up_av"/>
+      <param name="typicalDuration" value="0:00:01"/>
+    </parameterset>
+    <parameterset type="activityParams">
+      <param name="activityType" value="trailer_drop_off_mv"/>
+      <param name="typicalDuration" value="0:00:01"/>
+    </parameterset>
+    <parameterset type="activityParams">
+      <param name="activityType" value="trailer_pick_up_mv"/>
+      <param name="typicalDuration" value="0:00:01"/>
+    </parameterset>
+    <parameterset type="activityParams">
+      <param name="activityType" value="wait_for_charge"/>
+      <param name="typicalDuration" value="0:00:01"/>
+    </parameterset>
+    <parameterset type="activityParams">
+      <param name="activityType" value="order_completion"/>
+      <param name="typicalDuration" value="0:00:01"/>
+    </parameterset>
+    <parameterset type="activityParams">
+      <param name="activityType" value="charger_plugging"/>
+      <param name="typicalDuration" value="0:00:01"/>
+    </parameterset>
+    <parameterset type="modeParams">
+      <param name="mode" value="taxi"/>
+      <param name="marginalUtilityOfTraveling_util_hr" value="-6.0"/>
+      <param name="marginalUtilityOfDistance_util_m" value="0.0"/>
+      <param name="monetaryDistanceRate" value="0.0"/>
+    </parameterset>
+    <parameterset type="modeParams">
+      <param name="mode" value="walk"/>
+      <param name="marginalUtilityOfTraveling_util_hr" value="-6.0"/>
+      <param name="marginalUtilityOfDistance_util_m" value="0.0"/>
+      <param name="monetaryDistanceRate" value="0.0"/>
+    </parameterset>
+    <parameterset type="modeParams">
+      <param name="mode" value="car"/>
+      <param name="marginalUtilityOfTraveling_util_hr" value="-6.0"/>
+      <param name="marginalUtilityOfDistance_util_m" value="0.0"/>
+      <param name="monetaryDistanceRate" value="0.0"/>
+    </parameterset>
+  </module>
+  <module name="replanning">
+    <param name="maxAgentPlanMemorySize" value="1"/>
+    <param name="ModuleProbability_1" value="1.0"/>
+    <param name="Module_1" value="KeepLastSelected"/>
+  </module>
+  <module name="multiModeTaxi">
+    <parameterset type="taxi">
+      <parameterset type="RuleBasedETaxiOptimizer">
+        <parameterset type="RuleBasedTaxiOptimizer"/>
+        <param name="minSoc" value="0.5"/>
+      </parameterset>
+      <param name="destinationKnown" value="false"/>
+      <param name="vehicleDiversion" value="false"/>
+      <param name="pickupDuration" value="120"/>
+      <param name="dropoffDuration" value="120"/>
+      <param name="onlineVehicleTracker" value="false"/>
+      <param name="taxisFile" value="dvrp_vehicles.xml"/>
+      <param name="timeProfiles" value="true"/>
+      <param name="detailedStats" value="false"/>
+      <param name="breakIfNotAllRequestsServed" value="false"/>
+      <param name="maxWaitTime" value="259200"/>
+    </parameterset>
+  </module>
+  <module name="ev">
+    <param name="chargersFile" value="charger_network.xml"/>
+    <param name="minChargingTime" value="1"/>
+    <param name="enforceChargingInteractionDuration" value="false"/>
+    <param name="analysisOutputs" value="TimeProfiles"/>
+    <param name="initialSocBehavior" value="UpdateAfterIteration"/>
+  </module>
+</config>

@@ -1,0 +1,513 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--charger network n-t01, scenario s-example, created on 2026-12-03 09:24:56-->
+<vehicleDefinitions xmlns="http://www.matsim.org/files/dtd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.matsim.org/files/dtd http://www.matsim.org/files/dtd/vehicleDefinitions_v2.0.xsd">
+    <vehicleType id="h2h_truck_400">
+        <capacity seats="1" standingRoomInPersons="0" />
+        <length meter="16.5" />
+        <width meter="2.55" />
+        <engineInformation>
+            <attributes>
+                <attribute name="HbefaTechnology" class="java.lang.String">electricity</attribute>
+                <attribute name="chargerTypes" class="java.util.Collections$UnmodifiableCollection">["default"]</attribute>
+                <attribute name="energyCapacityInKWhOrLiters" class="java.lang.Double">400</attribute>
+            </attributes>
+        </engineInformation>
+        <costInformation />
+        <passengerCarEquivalents pce="1.0" />
+        <networkMode networkMode="taxi" />
+        <flowEfficiencyFactor factor="1.0" />
+    </vehicleType>
+    <vehicleType id="manual_truck_loaded_400">
+        <capacity seats="1" standingRoomInPersons="0" />
+        <length meter="16.5" />
+        <width meter="2.55" />
+        <engineInformation>
+            <attributes>
+                <attribute name="HbefaTechnology" class="java.lang.String">electricity</attribute>
+                <attribute name="chargerTypes" class="java.util.Collections$UnmodifiableCollection">["default"]</attribute>
+                <attribute name="energyCapacityInKWhOrLiters" class="java.lang.Double">400</attribute>
+                <attribute name="energyConsumptionType" class="java.lang.String">loaded</attribute>
+            </attributes>
+        </engineInformation>
+        <costInformation />
+        <passengerCarEquivalents pce="1.0" />
+        <networkMode networkMode="car" />
+        <flowEfficiencyFactor factor="1.0" />
+    </vehicleType>
+    <vehicleType id="manual_truck_unloaded_400">
+        <capacity seats="1" standingRoomInPersons="0" />
+        <length meter="16.5" />
+        <width meter="2.55" />
+        <engineInformation>
+            <attributes>
+                <attribute name="HbefaTechnology" class="java.lang.String">electricity</attribute>
+                <attribute name="chargerTypes" class="java.util.Collections$UnmodifiableCollection">["default"]</attribute>
+                <attribute name="energyCapacityInKWhOrLiters" class="java.lang.Double">400</attribute>
+                <attribute name="energyConsumptionType" class="java.lang.String">unloaded</attribute>
+            </attributes>
+        </engineInformation>
+        <costInformation />
+        <passengerCarEquivalents pce="1.0" />
+        <networkMode networkMode="car" />
+        <flowEfficiencyFactor factor="1.0" />
+    </vehicleType>
+    <vehicleType id="l5_truck_loaded_400">
+        <capacity seats="1" standingRoomInPersons="0" />
+        <length meter="16.5" />
+        <width meter="2.55" />
+        <engineInformation>
+            <attributes>
+                <attribute name="HbefaTechnology" class="java.lang.String">electricity</attribute>
+                <attribute name="chargerTypes" class="java.util.Collections$UnmodifiableCollection">["default"]</attribute>
+                <attribute name="energyCapacityInKWhOrLiters" class="java.lang.Double">400</attribute>
+                <attribute name="energyConsumptionType" class="java.lang.String">loaded</attribute>
+            </attributes>
+        </engineInformation>
+        <costInformation />
+        <passengerCarEquivalents pce="1.0" />
+        <networkMode networkMode="car" />
+        <flowEfficiencyFactor factor="1.0" />
+    </vehicleType>
+    <vehicleType id="l5_truck_unloaded_400">
+        <capacity seats="1" standingRoomInPersons="0" />
+        <length meter="16.5" />
+        <width meter="2.55" />
+        <engineInformation>
+            <attributes>
+                <attribute name="HbefaTechnology" class="java.lang.String">electricity</attribute>
+                <attribute name="chargerTypes" class="java.util.Collections$UnmodifiableCollection">["default"]</attribute>
+                <attribute name="energyCapacityInKWhOrLiters" class="java.lang.Double">400</attribute>
+                <attribute name="energyConsumptionType" class="java.lang.String">unloaded</attribute>
+            </attributes>
+        </engineInformation>
+        <costInformation />
+        <passengerCarEquivalents pce="1.0" />
+        <networkMode networkMode="car" />
+        <flowEfficiencyFactor factor="1.0" />
+    </vehicleType>
+    <vehicle id="h2h_truck_00" type="h2h_truck_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">1.0</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="h2h_truck_01" type="h2h_truck_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">1.0</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="h2h_truck_02" type="h2h_truck_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">1.0</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="h2h_truck_03" type="h2h_truck_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">1.0</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="h2h_truck_04" type="h2h_truck_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">1.0</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="h2h_truck_05" type="h2h_truck_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">1.0</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="h2h_truck_06" type="h2h_truck_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">1.0</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="h2h_truck_07" type="h2h_truck_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">1.0</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="h2h_truck_08" type="h2h_truck_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">1.0</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="h2h_truck_09" type="h2h_truck_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">1.0</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="h2h_truck_10" type="h2h_truck_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">1.0</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="h2h_truck_11" type="h2h_truck_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">1.0</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="h2h_truck_12" type="h2h_truck_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">1.0</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="h2h_truck_13" type="h2h_truck_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">1.0</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="h2h_truck_14" type="h2h_truck_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">1.0</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="h2h_truck_15" type="h2h_truck_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">1.0</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="h2h_truck_16" type="h2h_truck_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">1.0</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="h2h_truck_17" type="h2h_truck_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">1.0</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="h2h_truck_18" type="h2h_truck_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">1.0</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="h2h_truck_19" type="h2h_truck_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">1.0</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="h2h_truck_20" type="h2h_truck_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">1.0</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="h2h_truck_21" type="h2h_truck_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">1.0</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="h2h_truck_22" type="h2h_truck_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">1.0</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="h2h_truck_23" type="h2h_truck_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">1.0</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="h2h_truck_24" type="h2h_truck_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">1.0</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="manual_order_01" type="manual_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.9837600237547095</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="manual_order_02" type="manual_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.7802284379751713</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="manual_order_03" type="manual_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.9837600237547095</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="manual_order_04" type="manual_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.7802284379751713</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="manual_order_05" type="manual_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.9837600237547095</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="manual_order_06" type="manual_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.7802284379751713</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="manual_order_07" type="manual_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.9837600237547095</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="manual_order_08" type="manual_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.7802284379751713</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="manual_order_09" type="manual_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.9837600237547095</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="manual_order_10" type="manual_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.7802284379751713</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="manual_order_11" type="manual_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.9837600237547095</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="manual_order_12" type="manual_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.7802284379751713</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="manual_order_13" type="manual_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.9837600237547095</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="manual_order_14" type="manual_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.7802284379751713</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="manual_order_15" type="manual_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.9837600237547095</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="manual_order_16" type="manual_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.7802284379751713</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="manual_order_17" type="manual_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.9837600237547095</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="manual_order_18" type="manual_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.7802284379751713</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="manual_order_19" type="manual_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.9837600237547095</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="manual_order_20" type="manual_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.7802284379751713</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="manual_order_21" type="manual_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.9837600237547095</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="manual_order_22" type="manual_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.7802284379751713</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="manual_order_23" type="manual_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.9837600237547095</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="manual_order_24" type="manual_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.7802284379751713</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="manual_order_25" type="manual_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.9837600237547095</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="manual_order_26" type="manual_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.7802284379751713</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="manual_order_27" type="manual_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.9837600237547095</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="manual_order_28" type="manual_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.7802284379751713</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="manual_order_29" type="manual_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.9837600237547095</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="manual_order_30" type="manual_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.7802284379751713</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="l5_order_01" type="l5_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.9837600237547095</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="l5_order_02" type="l5_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.7802284379751713</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="l5_order_03" type="l5_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.9837600237547095</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="l5_order_04" type="l5_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.7802284379751713</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="l5_order_05" type="l5_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.9837600237547095</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="l5_order_06" type="l5_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.7802284379751713</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="l5_order_07" type="l5_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.9837600237547095</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="l5_order_08" type="l5_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.7802284379751713</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="l5_order_09" type="l5_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.9837600237547095</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="l5_order_10" type="l5_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.7802284379751713</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="l5_order_11" type="l5_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.9837600237547095</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="l5_order_12" type="l5_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.7802284379751713</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="l5_order_13" type="l5_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.9837600237547095</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="l5_order_14" type="l5_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.7802284379751713</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="l5_order_15" type="l5_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.9837600237547095</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="l5_order_16" type="l5_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.7802284379751713</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="l5_order_17" type="l5_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.9837600237547095</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="l5_order_18" type="l5_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.7802284379751713</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="l5_order_19" type="l5_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.9837600237547095</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="l5_order_20" type="l5_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.7802284379751713</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="l5_order_21" type="l5_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.9837600237547095</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="l5_order_22" type="l5_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.7802284379751713</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="l5_order_23" type="l5_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.9837600237547095</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="l5_order_24" type="l5_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.7802284379751713</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="l5_order_25" type="l5_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.9837600237547095</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="l5_order_26" type="l5_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.7802284379751713</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="l5_order_27" type="l5_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.9837600237547095</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="l5_order_28" type="l5_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.7802284379751713</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="l5_order_29" type="l5_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.9837600237547095</attribute>
+        </attributes>
+    </vehicle>
+    <vehicle id="l5_order_30" type="l5_truck_loaded_400">
+        <attributes>
+            <attribute name="initialSoc" class="java.lang.Double">0.7802284379751713</attribute>
+        </attributes>
+    </vehicle>
+</vehicleDefinitions>

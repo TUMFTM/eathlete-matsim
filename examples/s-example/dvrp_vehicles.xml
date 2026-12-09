@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE vehicles SYSTEM "http://matsim.org/files/dtd/dvrp_vehicles_v1.dtd">
+<!--charger network n-t01, scenario s-example, created on 2026-12-03 09:24:56-->
+<vehicles>
+    <vehicle id="h2h_truck_00" start_link="DE-BB-365202-decoupling_charging_parking" t_0="0.0" t_1="259200.0" capacity="1" />
+    <vehicle id="h2h_truck_01" start_link="DE-BB-365202-decoupling_charging_parking" t_0="0.0" t_1="259200.0" capacity="1" />
+    <vehicle id="h2h_truck_02" start_link="DE-BB-365202-decoupling_charging_parking" t_0="0.0" t_1="259200.0" capacity="1" />
+    <vehicle id="h2h_truck_03" start_link="DE-BB-365202-decoupling_charging_parking" t_0="0.0" t_1="259200.0" capacity="1" />
+    <vehicle id="h2h_truck_04" start_link="DE-BB-365202-decoupling_charging_parking" t_0="0.0" t_1="259200.0" capacity="1" />
+    <vehicle id="h2h_truck_05" start_link="DE-NW-000003-decoupling_charging_parking" t_0="0.0" t_1="259200.0" capacity="1" />
+    <vehicle id="h2h_truck_06" start_link="DE-NW-000003-decoupling_charging_parking" t_0="0.0" t_1="259200.0" capacity="1" />
+    <vehicle id="h2h_truck_07" start_link="DE-NW-000003-decoupling_charging_parking" t_0="0.0" t_1="259200.0" capacity="1" />
+    <vehicle id="h2h_truck_08" start_link="DE-NW-000003-decoupling_charging_parking" t_0="0.0" t_1="259200.0" capacity="1" />
+    <vehicle id="h2h_truck_09" start_link="DE-NW-000003-decoupling_charging_parking" t_0="0.0" t_1="259200.0" capacity="1" />
+    <vehicle id="h2h_truck_10" start_link="DE-NW-000037-decoupling_charging_parking" t_0="0.0" t_1="259200.0" capacity="1" />
+    <vehicle id="h2h_truck_11" start_link="DE-NW-000037-decoupling_charging_parking" t_0="0.0" t_1="259200.0" capacity="1" />
+    <vehicle id="h2h_truck_12" start_link="DE-NW-000037-decoupling_charging_parking" t_0="0.0" t_1="259200.0" capacity="1" />
+    <vehicle id="h2h_truck_13" start_link="DE-NW-000037-decoupling_charging_parking" t_0="0.0" t_1="259200.0" capacity="1" />
+    <vehicle id="h2h_truck_14" start_link="DE-NW-000037-decoupling_charging_parking" t_0="0.0" t_1="259200.0" capacity="1" />
+    <vehicle id="h2h_truck_15" start_link="DE-ST-002031-decoupling_charging_parking" t_0="0.0" t_1="259200.0" capacity="1" />
+    <vehicle id="h2h_truck_16" start_link="DE-ST-002031-decoupling_charging_parking" t_0="0.0" t_1="259200.0" capacity="1" />
+    <vehicle id="h2h_truck_17" start_link="DE-ST-002031-decoupling_charging_parking" t_0="0.0" t_1="259200.0" capacity="1" />
+    <vehicle id="h2h_truck_18" start_link="DE-ST-002031-decoupling_charging_parking" t_0="0.0" t_1="259200.0" capacity="1" />
+    <vehicle id="h2h_truck_19" start_link="DE-ST-002031-decoupling_charging_parking" t_0="0.0" t_1="259200.0" capacity="1" />
+    <vehicle id="h2h_truck_20" start_link="DE-ST-038011-decoupling_charging_parking" t_0="0.0" t_1="259200.0" capacity="1" />
+    <vehicle id="h2h_truck_21" start_link="DE-ST-038011-decoupling_charging_parking" t_0="0.0" t_1="259200.0" capacity="1" />
+    <vehicle id="h2h_truck_22" start_link="DE-ST-038011-decoupling_charging_parking" t_0="0.0" t_1="259200.0" capacity="1" />
+    <vehicle id="h2h_truck_23" start_link="DE-ST-038011-decoupling_charging_parking" t_0="0.0" t_1="259200.0" capacity="1" />
+    <vehicle id="h2h_truck_24" start_link="DE-ST-038011-decoupling_charging_parking" t_0="0.0" t_1="259200.0" capacity="1" />
+</vehicles>
