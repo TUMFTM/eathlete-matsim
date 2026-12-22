@@ -19,12 +19,15 @@
 
 package org.matsim.project;
 
+import static org.matsim.contrib.ev.EvUnits.kWh_to_J;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 import org.matsim.api.core.v01.Id;
+import org.matsim.api.core.v01.Scenario;
 import org.matsim.api.core.v01.events.ActivityEndEvent;
 import org.matsim.api.core.v01.events.ActivityStartEvent;
 import org.matsim.api.core.v01.events.handler.ActivityEndEventHandler;
@@ -36,13 +39,13 @@ import org.matsim.api.core.v01.population.Leg;
 import org.matsim.api.core.v01.population.Person;
 import org.matsim.api.core.v01.population.PlanElement;
 import org.matsim.api.core.v01.population.Population;
-import org.matsim.contrib.ev.charging.ChargeUpToMaxSocStrategy;
+import org.matsim.contrib.ev.EvConfigGroup;
+import org.matsim.contrib.ev.charging.ChargingListener;
 import org.matsim.contrib.ev.charging.ChargingLogic;
-import org.matsim.contrib.ev.charging.ChargingStrategy;
+import org.matsim.contrib.ev.charging.PlannedStopChargingStrategy;
 import org.matsim.contrib.ev.fleet.ElectricFleet;
 import org.matsim.contrib.ev.fleet.ElectricVehicle;
 import org.matsim.contrib.ev.infrastructure.Charger;
-import org.matsim.contrib.ev.infrastructure.ChargerSpecification;
 import org.matsim.contrib.ev.infrastructure.ChargingInfrastructure;
 import org.matsim.core.events.MobsimScopeEventHandler;
 import org.matsim.core.mobsim.framework.MobsimAgent;
@@ -59,31 +62,35 @@ import com.google.inject.Inject;
  * Handles EV charging for private-car drivers during {@value #WAIT_FOR_CHARGE_ACTIVITY} activities.
  *
  * Behavior:
- * - when wait_for_charge starts, the vehicle is submitted to the charger logic (plug or queue)
- * - the charger is freed once the battery covers the estimated energy demand of the next leg
- * - departure also requires the activity's planned duration to have elapsed
+ * - vehicles request a plug only below the next leg's energy target, including the arrival reserve
+ * - energy delivery ends at the target, and the plug is released at departure
+ * - departure requires both the target and the activity's planned duration
  */
 public class CarChargingHandler implements ActivityStartEventHandler, ActivityEndEventHandler,
 		MobsimBeforeSimStepListener, MobsimScopeEventHandler {
 	public static final String WAIT_FOR_CHARGE_ACTIVITY = "wait_for_charge";
 
-	private static final double MAX_SOC = 1.0;
 	private static final double SOC_EPSILON = 1e-6;
+	private static final String COMPLETION_HIGHWAY_ENERGY_KWH = "completionHighwayEnergyKwh";
 	private static final double MIN_SPEED_MPS = 1e-3;
 
 	private final ElectricFleet electricFleet;
+	private final Scenario scenario;
 	private final Population population;
 	private final Network network;
+	private final double minArrivalSoc;
 	private final Map<Id<Link>, Charger> chargersByLink;
 	private final Map<Id<Vehicle>, ChargingSession> sessionsByVehicle = new ConcurrentHashMap<>();
 	private final Map<Id<Person>, Integer> lastMatchedActivityIndexByPerson = new ConcurrentHashMap<>();
 
 	@Inject
 	public CarChargingHandler(ElectricFleet electricFleet, ChargingInfrastructure chargingInfrastructure,
-			Population population, Network network) {
+			Scenario scenario, EvConfigGroup chargingConfig) {
+		this.minArrivalSoc = chargingConfig.getMinArrivalSoc();
 		this.electricFleet = electricFleet;
-		this.population = population;
-		this.network = network;
+		this.scenario = scenario;
+		this.population = scenario.getPopulation();
+		this.network = scenario.getNetwork();
 
 		chargersByLink = new HashMap<>();
 		for (Charger charger : chargingInfrastructure.getChargers().values()) {
@@ -110,13 +117,15 @@ public class CarChargingHandler implements ActivityStartEventHandler, ActivityEn
 			return;
 		}
 
-		ChargerSpecification chargerSpec = charger.getSpecification();
-		ChargingStrategy strategy = new ChargeUpToMaxSocStrategy.Factory(MAX_SOC).createStrategy(chargerSpec, ev);
-		charger.getLogic().addVehicle(ev, strategy, event.getTime());
-
 		double nextLegRequiredEnergy = estimateRequiredEnergyForNextLeg(event.getPersonId(), event.getLinkId(), ev);
-		sessionsByVehicle.put(ev.getId(),
-				new ChargingSession(event.getPersonId(), charger, nextLegRequiredEnergy, event.getTime()));
+		boolean needsCharging = !isSocSufficientForNextLeg(ev, nextLegRequiredEnergy);
+		var session = new ChargingSession(event.getPersonId(), charger, nextLegRequiredEnergy,
+				needsCharging ? Double.NaN : event.getTime());
+		sessionsByVehicle.put(ev.getId(), session);
+		if (needsCharging) {
+			var strategy = new PlannedStopChargingStrategy(charger.getSpecification(), ev, nextLegRequiredEnergy);
+			charger.getLogic().addVehicle(ev, strategy, session, event.getTime());
+		}
 	}
 
 	@Override
@@ -164,20 +173,14 @@ public class CarChargingHandler implements ActivityStartEventHandler, ActivityEn
 				continue;
 			}
 
-			if (Double.isNaN(session.earliestDepartureTime)) {
-				session.earliestDepartureTime = session.startTime + activity.getMaximumDuration().orElse(0);
+			if (Double.isNaN(session.stopDuration)) {
+				session.stopDuration = activity.getMaximumDuration().orElse(0);
 				rescheduleWaitActivity(activity, Double.MAX_VALUE, agent, qSim);
 			}
 
-			if (!isSocSufficientForNextLeg(ev, session.requiredEnergyForNextLeg)) {
-				continue;
-			}
-
-			if (!session.chargerReleased) {
+			if (now >= session.stopStartTime + session.stopDuration
+					&& isSocSufficientForNextLeg(ev, session.requiredEnergyForNextLeg)) {
 				removeVehicleIfRegistered(session.charger, ev, now);
-				session.chargerReleased = true;
-			}
-			if (now >= session.earliestDepartureTime) {
 				rescheduleWaitActivity(activity, now, agent, qSim);
 				sessionsByVehicle.remove(vehicleId);
 			}
@@ -203,11 +206,33 @@ public class CarChargingHandler implements ActivityStartEventHandler, ActivityEn
 		for (int i = currentActivityIndex + 1; i < planElements.size(); i++) {
 			PlanElement planElement = planElements.get(i);
 			if (planElement instanceof Leg leg) {
-				return estimateLegEnergyDemand(ev, leg);
+				double capacity = ev.getBattery().getCapacity();
+				double demand = i + 1 < planElements.size() && planElements.get(i + 1) instanceof Activity destination
+						&& "order_completion".equals(destination.getType())
+						? completionEnergyDemand(ev, leg)
+						: estimateLegEnergyDemand(ev, leg);
+				return Math.min(capacity, demand + minArrivalSoc * capacity);
 			}
 		}
 
 		return 0;
+	}
+
+	private double completionEnergyDemand(ElectricVehicle ev, Leg leg) {
+		// The remaining highway drive is accounted for in postprocessing, not on the auxiliary link.
+		Vehicle vehicle = scenario.getVehicles().getVehicles().get(ev.getId());
+		Object value = vehicle == null ? null : vehicle.getAttributes().getAttribute(COMPLETION_HIGHWAY_ENERGY_KWH);
+		if (value == null) {
+			return estimateLegEnergyDemand(ev, leg);
+		}
+		if (value instanceof Number energy) {
+			double joules = kWh_to_J(energy.doubleValue());
+			if (Double.isFinite(joules) && joules >= 0) {
+				return joules;
+			}
+		}
+		throw new IllegalArgumentException("Invalid " + COMPLETION_HIGHWAY_ENERGY_KWH + " for vehicle "
+				+ ev.getId() + ": " + value + " (expected a finite non-negative number in kWh)");
 	}
 
 	private int findCurrentWaitActivityIndex(Id<Person> personId, List<PlanElement> planElements, Id<Link> waitLinkId) {
@@ -307,19 +332,23 @@ public class CarChargingHandler implements ActivityStartEventHandler, ActivityEn
 		return electricFleet.getElectricVehicles().get(vehicleId);
 	}
 
-	private static final class ChargingSession {
+	private static final class ChargingSession implements ChargingListener {
 		private final Id<Person> personId;
 		private final Charger charger;
 		private final double requiredEnergyForNextLeg;
-		private final double startTime;
-		private double earliestDepartureTime = Double.NaN;
-		private boolean chargerReleased;
+		private volatile double stopStartTime; // NaN until a charging truck plugs in.
+		private double stopDuration = Double.NaN;
 
-		private ChargingSession(Id<Person> personId, Charger charger, double requiredEnergyForNextLeg, double startTime) {
+		private ChargingSession(Id<Person> personId, Charger charger, double requiredEnergyForNextLeg, double stopStartTime) {
 			this.personId = personId;
 			this.charger = charger;
 			this.requiredEnergyForNextLeg = requiredEnergyForNextLeg;
-			this.startTime = startTime;
+			this.stopStartTime = stopStartTime;
+		}
+
+		@Override
+		public void notifyChargingStarted(ElectricVehicle vehicle, double now) {
+			stopStartTime = now;
 		}
 	}
 }

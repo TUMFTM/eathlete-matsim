@@ -116,7 +116,7 @@
     <parameterset type="taxi">
       <parameterset type="RuleBasedETaxiOptimizer">
         <parameterset type="RuleBasedTaxiOptimizer"/>
-        <param name="minSoc" value="0.5"/>
+        <param name="minSoc" value="0.8"/>
       </parameterset>
       <param name="destinationKnown" value="false"/>
       <param name="vehicleDiversion" value="false"/>
@@ -131,6 +131,7 @@
     </parameterset>
   </module>
   <module name="ev">
+    <param name="minArivalSoc" value="0.2"/>
     <param name="chargersFile" value="charger_network.xml"/>
     <param name="minChargingTime" value="1"/>
     <param name="enforceChargingInteractionDuration" value="false"/>
